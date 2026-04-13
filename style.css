@@ -1,423 +1,917 @@
-<!DOCTYPE html>
-<html lang="es">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Éxodo Company | Moda multimarca en Linares</title>
-  <meta
-    name="description"
-    content="Éxodo Company en Linares. Tienda multimarca creada en base al amor por la naturaleza, la elegancia y la moda. Envíos a toda España."
-  />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link
-    href="https://fonts.googleapis.com/css2?family=Syne:wght@500;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap"
-    rel="stylesheet"
-  />
-  <link rel="stylesheet" href="style.css" />
-</head>
-<body>
-  <div class="bg-orb orb-1"></div>
-  <div class="bg-orb orb-2"></div>
-  <div class="bg-orb orb-3"></div>
-  <div class="grid-overlay"></div>
-  <div class="noise-overlay"></div>
+:root {
+  --bg: #08110d;
+  --bg-2: #0d1814;
+  --panel: rgba(255, 255, 255, 0.08);
+  --panel-2: rgba(255, 255, 255, 0.12);
+  --text: #f5f7f2;
+  --muted: #b7c4bd;
+  --line: rgba(255, 255, 255, 0.12);
+  --accent: #c5ff6a;
+  --accent-2: #7ef0b8;
+  --accent-3: #8aa4ff;
+  --accent-4: #ff8d6c;
+  --shadow: 0 20px 60px rgba(0, 0, 0, 0.35);
+  --radius: 24px;
+  --radius-sm: 18px;
+  --container: 1180px;
+  --header-height: 84px;
+}
 
-  <header class="site-header" id="top">
-    <div class="container nav">
-      <a href="#inicio" class="brand">
-        <span class="brand-mark">É</span>
-        <div class="brand-copy">
-          <strong>Éxodo Company</strong>
-          <small>Multimarca · Linares</small>
-        </div>
-      </a>
+* {
+  box-sizing: border-box;
+}
 
-      <button class="menu-toggle" id="menuToggle" aria-label="Abrir menú">
-        <span></span>
-        <span></span>
-        <span></span>
-      </button>
+html {
+  scroll-behavior: smooth;
+}
 
-      <nav class="menu" id="menu">
-        <a href="#inicio">Inicio</a>
-        <a href="#esencia">Esencia</a>
-        <a href="#catalogo">Catálogo</a>
-        <a href="#opiniones">Opiniones</a>
-        <a href="#visitanos">Visítanos</a>
-      </nav>
-    </div>
-  </header>
+body {
+  margin: 0;
+  color: var(--text);
+  font-family: "Inter", sans-serif;
+  background:
+    radial-gradient(circle at 10% 15%, rgba(126, 240, 184, 0.22), transparent 22%),
+    radial-gradient(circle at 85% 12%, rgba(138, 164, 255, 0.22), transparent 20%),
+    radial-gradient(circle at 75% 80%, rgba(255, 141, 108, 0.14), transparent 22%),
+    linear-gradient(135deg, #06100d 0%, #0b1612 38%, #101e19 70%, #0b1713 100%);
+  overflow-x: hidden;
+}
 
-  <main>
-    <section class="hero" id="inicio">
-      <div class="container hero-grid">
-        <div class="hero-copy">
-          <p class="eyebrow">Moda multimarca en Linares</p>
-          <h1>
-            Donde la <span>naturaleza</span>, la <span>elegancia</span>
-            y la <span>moda</span> se encuentran
-          </h1>
-          <p class="hero-text">
-            <strong>Éxodo Company</strong> es una tienda multimarca creada desde
-            una identidad clara: amor por la naturaleza, gusto por la elegancia
-            y pasión por la moda. Un espacio con gran variedad de estilos,
-            atención profesional y <strong>envíos a toda España</strong>.
-          </p>
+body.menu-open {
+  overflow: hidden;
+}
 
-          <div class="hero-actions">
-            <a class="btn btn-primary" href="#catalogo">Ver catálogo</a>
-            <a class="btn btn-secondary" href="tel:953188611">Llamar ahora</a>
-            <a
-              class="btn btn-ghost"
-              href="https://www.google.com/maps/search/?api=1&query=Pje.+del+Comercio,+10,+23700+Linares,+Ja%C3%A9n"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Cómo llegar
-            </a>
-          </div>
+a {
+  color: inherit;
+  text-decoration: none;
+}
 
-          <div class="hero-metrics">
-            <article class="metric-card">
-              <span class="metric-number" data-count="48">0</span>
-              <span class="metric-label">valoración media</span>
-            </article>
-            <article class="metric-card">
-              <span class="metric-number" data-count="25">0</span>
-              <span class="metric-label">reseñas en Google</span>
-            </article>
-            <article class="metric-card">
-              <span class="metric-number">España</span>
-              <span class="metric-label">envíos disponibles</span>
-            </article>
-          </div>
-        </div>
+img,
+iframe {
+  display: block;
+  max-width: 100%;
+}
 
-        <div class="hero-visual" id="heroVisual">
-          <div class="visual-card visual-main reveal">
-            <span class="visual-tag">Signature Store</span>
-            <h2>Éxodo Company</h2>
-            <p>
-              Tienda multimarca con una imagen cuidada, estilo actual y una
-              experiencia de compra que combina asesoramiento y personalidad.
-            </p>
+button {
+  font: inherit;
+}
 
-            <div class="visual-list">
-              <span>Moda actual</span>
-              <span>Buenas ofertas</span>
-              <span>Atención profesional</span>
-              <span>Variedad de marcas</span>
-            </div>
-          </div>
+.container {
+  width: min(var(--container), calc(100% - 32px));
+  margin: 0 auto;
+  position: relative;
+  z-index: 2;
+}
 
-          <div class="floating-card floating-a reveal">
-            <strong>Pje. del Comercio, 10</strong>
-            <small>Linares · Jaén</small>
-          </div>
+.bg-orb {
+  position: fixed;
+  border-radius: 50%;
+  filter: blur(70px);
+  opacity: 0.5;
+  pointer-events: none;
+  z-index: 0;
+  animation: drift 16s ease-in-out infinite;
+}
 
-          <div class="floating-card floating-b reveal">
-            <strong>10:00</strong>
-            <small>Apertura habitual</small>
-          </div>
-        </div>
-      </div>
-    </section>
+.orb-1 {
+  width: 360px;
+  height: 360px;
+  top: -80px;
+  left: -80px;
+  background: rgba(126, 240, 184, 0.2);
+}
 
-    <section class="brand-strip">
-      <div class="strip-track">
-        <span>Multimarca</span>
-        <span>Naturaleza</span>
-        <span>Elegancia</span>
-        <span>Moda</span>
-        <span>Envíos a toda España</span>
-        <span>Atención cercana</span>
-        <span>Estilo actual</span>
-        <span>Multimarca</span>
-        <span>Naturaleza</span>
-        <span>Elegancia</span>
-        <span>Moda</span>
-        <span>Envíos a toda España</span>
-      </div>
-    </section>
+.orb-2 {
+  width: 300px;
+  height: 300px;
+  right: -60px;
+  top: 160px;
+  background: rgba(138, 164, 255, 0.18);
+  animation-delay: -5s;
+}
 
-    <section class="essence" id="esencia">
-      <div class="container">
-        <div class="section-head narrow">
-          <p class="eyebrow">Esencia de la marca</p>
-          <h2>Una tienda con identidad, gusto y una forma propia de presentar la moda</h2>
-          <p>
-            Éxodo Company puede presentarse como una marca local con una estética
-            fuerte y una selección de ropa basada en el equilibrio entre tendencia,
-            elegancia y frescura. La propuesta no es solo vender prendas, sino
-            transmitir una forma de vestir y de elegir.
-          </p>
-        </div>
+.orb-3 {
+  width: 320px;
+  height: 320px;
+  bottom: 40px;
+  left: 45%;
+  background: rgba(255, 141, 108, 0.12);
+  animation-delay: -9s;
+}
 
-        <div class="feature-grid">
-          <article class="feature-card reveal">
-            <div class="feature-icon">🌿</div>
-            <h3>Inspiración natural</h3>
-            <p>
-              Una identidad visual y de producto construida desde el amor por la naturaleza.
-            </p>
-          </article>
+@keyframes drift {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(18px, -22px, 0) scale(1.08);
+  }
+}
 
-          <article class="feature-card reveal">
-            <div class="feature-icon">✨</div>
-            <h3>Elegancia actual</h3>
-            <p>
-              Prendas y estilos con personalidad, equilibrio y una imagen cuidada.
-            </p>
-          </article>
+.grid-overlay {
+  position: fixed;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(255,255,255,0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.035) 1px, transparent 1px);
+  background-size: 34px 34px;
+  mask-image: radial-gradient(circle at center, black 50%, transparent 100%);
+  pointer-events: none;
+  z-index: 0;
+}
 
-          <article class="feature-card reveal">
-            <div class="feature-icon">🧥</div>
-            <h3>Gran variedad</h3>
-            <p>
-              Diferentes marcas, estilos y opciones para adaptarse a cada cliente.
-            </p>
-          </article>
+.noise-overlay {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.06;
+  background-image:
+    radial-gradient(circle at 25% 25%, #fff 0.7px, transparent 0.8px),
+    radial-gradient(circle at 75% 75%, #fff 0.7px, transparent 0.8px);
+  background-size: 18px 18px;
+}
 
-          <article class="feature-card reveal">
-            <div class="feature-icon">📦</div>
-            <h3>Envíos a toda España</h3>
-            <p>
-              La tienda puede ir más allá de Linares y llegar a clientes de todo el país.
-            </p>
-          </article>
-        </div>
-      </div>
-    </section>
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  backdrop-filter: blur(18px);
+  background: rgba(6, 12, 10, 0.6);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
 
-    <section class="catalog-section" id="catalogo">
-      <div class="container">
-        <div class="section-head">
-          <p class="eyebrow">Catálogo</p>
-          <h2>Looks, colecciones y prendas destacadas</h2>
-          <p>
-            Sustituye estas imágenes por las fotos reales de la tienda y tendrás
-            una presentación mucho más potente para mostrar estilo, colecciones,
-            novedades y propuestas destacadas.
-          </p>
-        </div>
+.site-header.scrolled {
+  background: rgba(6, 12, 10, 0.78);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.22);
+}
 
-        <div class="catalog-toolbar">
-          <div class="catalog-filters">
-            <button class="filter-btn active" data-filter="all">Todo</button>
-            <button class="filter-btn" data-filter="mujer">Mujer</button>
-            <button class="filter-btn" data-filter="hombre">Hombre</button>
-            <button class="filter-btn" data-filter="nuevo">Novedades</button>
-            <button class="filter-btn" data-filter="oferta">Ofertas</button>
-          </div>
+.nav {
+  min-height: var(--header-height);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
 
-          <div class="toolbar-note">
-            <span class="dot"></span>
-            Colección multimarca con selección visual premium
-          </div>
-        </div>
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
 
-        <div class="catalog-grid">
-          <article class="catalog-card reveal" data-category="mujer nuevo">
-            <img src="img/look-1.jpg" alt="Look mujer elegante Éxodo Company" class="catalog-image" />
-            <div class="catalog-copy">
-              <span class="catalog-badge">Mujer</span>
-              <h3>Look elegante natural</h3>
-              <p>Una propuesta moderna, limpia y sofisticada.</p>
-            </div>
-          </article>
+.brand-mark {
+  width: 50px;
+  height: 50px;
+  border-radius: 16px;
+  display: grid;
+  place-items: center;
+  font-family: "Syne", sans-serif;
+  font-size: 1.3rem;
+  font-weight: 800;
+  color: #08110d;
+  background: linear-gradient(135deg, var(--accent), var(--accent-2));
+  box-shadow: 0 12px 30px rgba(126, 240, 184, 0.3);
+}
 
-          <article class="catalog-card reveal" data-category="hombre nuevo">
-            <img src="img/look-2.jpg" alt="Look hombre Éxodo Company" class="catalog-image" />
-            <div class="catalog-copy">
-              <span class="catalog-badge">Hombre</span>
-              <h3>Estilo urbano premium</h3>
-              <p>Combinación actual con personalidad y equilibrio.</p>
-            </div>
-          </article>
+.brand-copy {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.08;
+}
 
-          <article class="catalog-card reveal" data-category="mujer oferta">
-            <img src="img/look-3.jpg" alt="Prenda destacada mujer Éxodo Company" class="catalog-image" />
-            <div class="catalog-copy">
-              <span class="catalog-badge">Oferta</span>
-              <h3>Pieza destacada</h3>
-              <p>Moda con buenas oportunidades y mucha presencia visual.</p>
-            </div>
-          </article>
+.brand-copy strong {
+  font-size: 1rem;
+  font-weight: 800;
+}
 
-          <article class="catalog-card reveal" data-category="hombre">
-            <img src="img/look-4.jpg" alt="Colección hombre Éxodo Company" class="catalog-image" />
-            <div class="catalog-copy">
-              <span class="catalog-badge">Hombre</span>
-              <h3>Capsule selection</h3>
-              <p>Una línea versátil y cuidada para distintos estilos.</p>
-            </div>
-          </article>
+.brand-copy small {
+  color: var(--muted);
+  font-size: 0.78rem;
+}
 
-          <article class="catalog-card reveal" data-category="mujer nuevo">
-            <img src="img/look-5.jpg" alt="Colección mujer multimarca Éxodo Company" class="catalog-image" />
-            <div class="catalog-copy">
-              <span class="catalog-badge">Novedad</span>
-              <h3>Nueva colección</h3>
-              <p>Prendas actuales pensadas para destacar a primera vista.</p>
-            </div>
-          </article>
+.menu {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+}
 
-          <article class="catalog-card reveal" data-category="oferta hombre">
-            <img src="img/look-6.jpg" alt="Oferta de ropa hombre Éxodo Company" class="catalog-image" />
-            <div class="catalog-copy">
-              <span class="catalog-badge">Oferta</span>
-              <h3>Selección con descuento</h3>
-              <p>Valor, estilo y oportunidad en una misma propuesta.</p>
-            </div>
-          </article>
+.menu a {
+  color: var(--muted);
+  font-size: 0.95rem;
+  font-weight: 600;
+  transition: color 0.2s ease, transform 0.2s ease;
+}
 
-          <article class="catalog-card reveal" data-category="mujer">
-            <img src="img/look-7.jpg" alt="Look sofisticado mujer Éxodo Company" class="catalog-image" />
-            <div class="catalog-copy">
-              <span class="catalog-badge">Mujer</span>
-              <h3>Silueta sofisticada</h3>
-              <p>Moda elegante con carácter y textura visual.</p>
-            </div>
-          </article>
+.menu a:hover,
+.menu a.active {
+  color: var(--text);
+}
 
-          <article class="catalog-card reveal" data-category="nuevo hombre">
-            <img src="img/look-8.jpg" alt="Novedades hombre Éxodo Company" class="catalog-image" />
-            <div class="catalog-copy">
-              <span class="catalog-badge">Novedad</span>
-              <h3>Drop actual</h3>
-              <p>Nuevas prendas con energía de marca y presencia moderna.</p>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
+.menu-toggle {
+  display: none;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
 
-    <section class="reviews-section" id="opiniones">
-      <div class="container">
-        <div class="section-head center">
-          <p class="eyebrow">Opiniones</p>
-          <h2>La experiencia en tienda también forma parte de la marca</h2>
-        </div>
+.menu-toggle span {
+  display: block;
+  width: 26px;
+  height: 3px;
+  margin: 5px 0;
+  border-radius: 999px;
+  background: white;
+}
 
-        <div class="reviews-grid">
-          <article class="review-card reveal">
-            <div class="stars">★★★★★</div>
-            <p>
-              “Personal cercano, amable y gran variedad de marcas y estilos.
-              Mi experiencia comprando en esta tienda no podría ser mejor.”
-            </p>
-            <h4>José Luis Lázaro Jiménez de Cisneros</h4>
-          </article>
+.hero {
+  padding: 86px 0 48px;
+}
 
-          <article class="review-card reveal">
-            <div class="stars">★★★★★</div>
-            <p>
-              “Desde hace unos 3 años soy cliente habitual, me encanta la tienda
-              y quería agradecer el trato tan profesional de Zahira.”
-            </p>
-            <h4>TheQUIQUE1983</h4>
-          </article>
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 32px;
+  align-items: center;
+}
 
-          <article class="review-card reveal">
-            <div class="stars">★★★★★</div>
-            <p>
-              “Ropa chulísima, con buenas ofertas siempre y el trato del personal
-              es, sin duda, lo mejor.”
-            </p>
-            <h4>Elisabet Checa</h4>
-          </article>
-        </div>
-      </div>
-    </section>
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 16px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #d8ff9d;
+  background: rgba(197, 255, 106, 0.1);
+  border: 1px solid rgba(197, 255, 106, 0.16);
+}
 
-    <section class="visit-section" id="visitanos">
-      <div class="container visit-grid">
-        <div class="visit-card reveal">
-          <p class="eyebrow">Visítanos</p>
-          <h2>Una tienda con presencia, ubicación céntrica y horario claro</h2>
+.eyebrow.small {
+  margin-bottom: 10px;
+  font-size: 0.72rem;
+}
 
-          <ul class="info-list">
-            <li><strong>Tienda:</strong> Éxodo Company</li>
-            <li><strong>Dirección:</strong> Pje. del Comercio, 10, 23700 Linares, Jaén</li>
-            <li><strong>Teléfono:</strong> 953 18 86 11</li>
-            <li><strong>Horario habitual:</strong> Apertura a las 10:00</li>
-            <li><strong>Extra:</strong> Envíos a toda España</li>
-          </ul>
+.hero h1,
+.section-head h2,
+.visit-card h2,
+.cta-box h2 {
+  margin: 0;
+  font-family: "Syne", sans-serif;
+  line-height: 0.96;
+  letter-spacing: -0.04em;
+}
 
-          <div class="visit-actions">
-            <a class="btn btn-primary" href="tel:953188611">Llamar</a>
-            <a
-              class="btn btn-secondary"
-              href="https://www.google.com/maps/search/?api=1&query=Pje.+del+Comercio,+10,+23700+Linares,+Ja%C3%A9n"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Abrir mapa
-            </a>
-          </div>
-        </div>
+.hero h1 {
+  font-size: clamp(3rem, 6vw, 5.8rem);
+  max-width: 760px;
+}
 
-        <div class="schedule-card reveal">
-          <div class="schedule-head">
-            <p class="eyebrow small">Horario</p>
-            <h3>Horario de tienda</h3>
-          </div>
+.hero h1 span {
+  background: linear-gradient(135deg, var(--accent), #ffffff 45%, var(--accent-2));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
 
-          <ul class="schedule-list" id="scheduleList">
-            <li data-day="1"><span>Lunes</span><strong>10:00–13:30, 17:00–21:00</strong></li>
-            <li data-day="2"><span>Martes</span><strong>10:00–13:30, 17:00–21:00</strong></li>
-            <li data-day="3"><span>Miércoles</span><strong>10:00–13:30, 17:00–21:00</strong></li>
-            <li data-day="4"><span>Jueves</span><strong>10:00–13:30, 17:00–21:00</strong></li>
-            <li data-day="5"><span>Viernes</span><strong>10:00–13:30, 17:00–21:00</strong></li>
-            <li data-day="6"><span>Sábado</span><strong>10:00–14:00, 17:30–20:30</strong></li>
-            <li data-day="0"><span>Domingo</span><strong>Cerrado</strong></li>
-          </ul>
-        </div>
-      </div>
+.hero-text,
+.section-head p,
+.feature-card p,
+.catalog-copy p,
+.review-card p,
+.visit-card p,
+.info-list li,
+.footer-grid p,
+.cta-box p {
+  color: var(--muted);
+  line-height: 1.82;
+}
 
-      <div class="container map-wrap">
-        <div class="map-card reveal">
-          <iframe
-            title="Mapa de Éxodo Company"
-            src="https://www.google.com/maps?q=Pje.%20del%20Comercio,%2010,%2023700%20Linares,%20Ja%C3%A9n&output=embed"
-            loading="lazy"
-            referrerpolicy="no-referrer-when-downgrade"
-          ></iframe>
-        </div>
-      </div>
-    </section>
+.hero-text {
+  margin: 22px 0 0;
+  max-width: 720px;
+  font-size: 1.06rem;
+}
 
-    <section class="cta-section">
-      <div class="container">
-        <div class="cta-box reveal">
-          <p class="eyebrow">Éxodo Company</p>
-          <h2>Una web hecha para transmitir marca, atraer clientes y vender mejor la tienda</h2>
-          <p>
-            Perfecta para mostrar la identidad de Éxodo Company, enseñar colección,
-            potenciar ofertas y convertir la tienda en una experiencia digital mucho más fuerte.
-          </p>
-          <a class="btn btn-primary" href="#top">Volver arriba</a>
-        </div>
-      </div>
-    </section>
-  </main>
+.hero-actions,
+.visit-actions {
+  margin-top: 28px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
 
-  <footer class="site-footer">
-    <div class="container footer-grid">
-      <div>
-        <strong>Éxodo Company</strong>
-        <p>Tienda multimarca creada en base al amor por la naturaleza, la elegancia y la moda.</p>
-      </div>
-      <p>Pje. del Comercio, 10 · Linares, Jaén · 953 18 86 11</p>
-    </div>
-  </footer>
+.btn {
+  min-height: 52px;
+  padding: 0 22px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  font-weight: 700;
+  transition: transform 0.2s ease, background 0.2s ease, opacity 0.2s ease;
+  border: 1px solid transparent;
+}
 
-  <div class="lightbox" id="lightbox">
-    <button class="lightbox-close" id="lightboxClose" aria-label="Cerrar imagen">×</button>
-    <img src="" alt="Imagen ampliada del catálogo" id="lightboxImage" />
-  </div>
+.btn:hover {
+  transform: translateY(-2px);
+}
 
-  <script src="script.js"></script>
-</body>
-</html>
+.btn-primary {
+  color: #06100d;
+  background: linear-gradient(135deg, var(--accent), var(--accent-2));
+  box-shadow: 0 12px 28px rgba(126, 240, 184, 0.28);
+}
+
+.btn-secondary {
+  color: var(--text);
+  background: rgba(255, 255, 255, 0.08);
+  border-color: var(--line);
+}
+
+.btn-ghost {
+  color: var(--text);
+  background: transparent;
+  border-color: rgba(255, 255, 255, 0.16);
+}
+
+.hero-metrics {
+  margin-top: 34px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+}
+
+.metric-card,
+.feature-card,
+.catalog-card,
+.review-card,
+.visit-card,
+.schedule-card,
+.map-card,
+.cta-box,
+.visual-main,
+.floating-card {
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow);
+}
+
+.metric-card {
+  padding: 18px;
+  border-radius: 20px;
+  backdrop-filter: blur(10px);
+}
+
+.metric-number {
+  display: block;
+  font-size: 1.75rem;
+  font-weight: 800;
+  color: white;
+}
+
+.metric-label {
+  display: block;
+  margin-top: 6px;
+  font-size: 0.92rem;
+  color: var(--muted);
+}
+
+.hero-visual {
+  position: relative;
+  min-height: 560px;
+  perspective: 1200px;
+}
+
+.visual-main {
+  position: absolute;
+  inset: 38px 0 38px 28px;
+  padding: 34px;
+  border-radius: 32px;
+  background:
+    linear-gradient(155deg, rgba(197, 255, 106, 0.14), rgba(255,255,255,0.06) 42%, rgba(126,240,184,0.08) 100%);
+  overflow: hidden;
+}
+
+.visual-main::before {
+  content: "";
+  position: absolute;
+  inset: auto -60px -60px auto;
+  width: 220px;
+  height: 220px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(126,240,184,0.35), transparent 70%);
+  filter: blur(8px);
+}
+
+.visual-tag {
+  display: inline-flex;
+  margin-bottom: 14px;
+  padding: 8px 12px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #08110d;
+  background: linear-gradient(135deg, var(--accent), #ffffff);
+}
+
+.visual-main h2 {
+  margin: 0;
+  font-family: "Syne", sans-serif;
+  font-size: clamp(2.1rem, 4vw, 3.5rem);
+  letter-spacing: -0.03em;
+}
+
+.visual-main p {
+  max-width: 420px;
+  color: #d5ddd9;
+  line-height: 1.8;
+  margin: 14px 0 0;
+}
+
+.visual-list {
+  margin-top: 26px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.visual-list span {
+  padding: 10px 14px;
+  border-radius: 999px;
+  background: rgba(255,255,255,0.09);
+  border: 1px solid rgba(255,255,255,0.1);
+  color: white;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.floating-card {
+  position: absolute;
+  padding: 18px 20px;
+  border-radius: 18px;
+  backdrop-filter: blur(14px);
+  background: rgba(9, 17, 13, 0.75);
+}
+
+.floating-card strong {
+  display: block;
+  font-size: 1rem;
+  color: white;
+}
+
+.floating-card small {
+  display: block;
+  margin-top: 4px;
+  color: var(--muted);
+}
+
+.floating-a {
+  top: 0;
+  right: 26px;
+}
+
+.floating-b {
+  bottom: 0;
+  left: 0;
+}
+
+.brand-strip {
+  border-top: 1px solid rgba(255,255,255,0.08);
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+  background: rgba(255,255,255,0.03);
+  overflow: hidden;
+}
+
+.strip-track {
+  display: flex;
+  gap: 48px;
+  white-space: nowrap;
+  padding: 16px 0;
+  min-width: max-content;
+  animation: marquee 24s linear infinite;
+  font-family: "Syne", sans-serif;
+  font-weight: 700;
+  color: #dbe8df;
+}
+
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+section {
+  padding: 74px 0;
+}
+
+.section-head {
+  max-width: 840px;
+  margin-bottom: 30px;
+}
+
+.section-head.narrow {
+  max-width: 760px;
+}
+
+.section-head.center {
+  text-align: center;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.section-head h2,
+.visit-card h2,
+.cta-box h2 {
+  font-size: clamp(2.2rem, 4vw, 4.2rem);
+}
+
+.feature-grid,
+.reviews-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px;
+}
+
+.feature-card,
+.review-card {
+  padding: 24px;
+  border-radius: var(--radius);
+  backdrop-filter: blur(12px);
+}
+
+.feature-icon {
+  width: 56px;
+  height: 56px;
+  display: grid;
+  place-items: center;
+  border-radius: 16px;
+  margin-bottom: 16px;
+  font-size: 1.5rem;
+  background: rgba(255,255,255,0.08);
+}
+
+.feature-card h3,
+.review-card h4,
+.catalog-copy h3 {
+  margin: 0 0 10px;
+}
+
+.catalog-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  flex-wrap: wrap;
+  margin-bottom: 24px;
+}
+
+.catalog-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.filter-btn {
+  padding: 10px 16px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: rgba(255,255,255,0.06);
+  color: var(--text);
+  font-weight: 700;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.filter-btn.active,
+.filter-btn:hover {
+  color: #06100d;
+  background: linear-gradient(135deg, var(--accent), var(--accent-2));
+  border-color: transparent;
+}
+
+.toolbar-note {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+
+.dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--accent), var(--accent-2));
+  box-shadow: 0 0 20px rgba(126,240,184,0.5);
+}
+
+.catalog-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px;
+}
+
+.catalog-card {
+  overflow: hidden;
+  border-radius: 24px;
+  transition: transform 0.25s ease, opacity 0.25s ease, border-color 0.25s ease;
+  backdrop-filter: blur(12px);
+}
+
+.catalog-card:hover {
+  transform: translateY(-6px);
+  border-color: rgba(197,255,106,0.24);
+}
+
+.catalog-card.hidden {
+  display: none;
+}
+
+.catalog-image {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  cursor: pointer;
+}
+
+.catalog-copy {
+  padding: 18px;
+}
+
+.catalog-badge {
+  display: inline-flex;
+  margin-bottom: 10px;
+  padding: 7px 10px;
+  border-radius: 999px;
+  font-size: 0.74rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #06100d;
+  background: linear-gradient(135deg, var(--accent), #ffffff);
+}
+
+.stars {
+  margin-bottom: 14px;
+  letter-spacing: 0.1em;
+  color: #dfff9f;
+}
+
+.visit-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 22px;
+  align-items: stretch;
+}
+
+.visit-card,
+.schedule-card {
+  padding: 28px;
+  border-radius: 28px;
+  backdrop-filter: blur(12px);
+}
+
+.info-list {
+  list-style: none;
+  padding: 0;
+  margin: 20px 0 0;
+}
+
+.info-list li {
+  padding: 12px 0;
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+}
+
+.info-list li:last-child {
+  border-bottom: 0;
+}
+
+.schedule-head h3 {
+  margin: 0;
+  font-family: "Syne", sans-serif;
+  font-size: 2rem;
+  letter-spacing: -0.03em;
+}
+
+.schedule-list {
+  list-style: none;
+  padding: 0;
+  margin: 18px 0 0;
+}
+
+.schedule-list li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  padding: 14px 0;
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+  color: var(--muted);
+}
+
+.schedule-list li strong {
+  color: #edf3ef;
+  text-align: right;
+  font-size: 0.95rem;
+}
+
+.schedule-list li.today {
+  color: white;
+}
+
+.schedule-list li.today span {
+  color: var(--accent);
+}
+
+.schedule-list li.today strong {
+  color: white;
+}
+
+.map-wrap {
+  margin-top: 22px;
+}
+
+.map-card {
+  overflow: hidden;
+  border-radius: 28px;
+  min-height: 430px;
+}
+
+.map-card iframe {
+  width: 100%;
+  min-height: 430px;
+  border: 0;
+}
+
+.cta-section {
+  padding-top: 16px;
+}
+
+.cta-box {
+  padding: 44px 28px;
+  border-radius: 32px;
+  text-align: center;
+  background:
+    radial-gradient(circle at top, rgba(197,255,106,0.16), transparent 34%),
+    linear-gradient(145deg, rgba(255,255,255,0.08), rgba(255,255,255,0.05));
+  backdrop-filter: blur(14px);
+}
+
+.cta-box p {
+  max-width: 760px;
+  margin: 16px auto 0;
+}
+
+.site-footer {
+  padding: 30px 0 40px;
+}
+
+.footer-grid {
+  padding-top: 20px;
+  border-top: 1px solid rgba(255,255,255,0.08);
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: rgba(2, 6, 4, 0.84);
+  backdrop-filter: blur(12px);
+}
+
+.lightbox.active {
+  display: flex;
+}
+
+.lightbox img {
+  max-width: min(960px, 100%);
+  max-height: 86vh;
+  border-radius: 20px;
+  box-shadow: 0 30px 70px rgba(0,0,0,0.45);
+}
+
+.lightbox-close {
+  position: absolute;
+  top: 18px;
+  right: 18px;
+  width: 48px;
+  height: 48px;
+  border: 0;
+  border-radius: 50%;
+  font-size: 2rem;
+  line-height: 1;
+  color: white;
+  cursor: pointer;
+  background: rgba(255,255,255,0.12);
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (max-width: 1080px) {
+  .hero-grid,
+  .visit-grid,
+  .feature-grid,
+  .reviews-grid,
+  .catalog-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .hero-metrics {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 760px) {
+  .menu-toggle {
+    display: block;
+  }
+
+  .menu {
+    position: absolute;
+    top: var(--header-height);
+    left: 16px;
+    right: 16px;
+    display: none;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+    padding: 20px;
+    border-radius: 22px;
+    background: rgba(9, 16, 13, 0.96);
+    border: 1px solid var(--line);
+    box-shadow: var(--shadow);
+  }
+
+  .menu.active {
+    display: flex;
+  }
+
+  .hero-grid,
+  .visit-grid,
+  .feature-grid,
+  .reviews-grid,
+  .catalog-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .hero {
+    padding-top: 70px;
+  }
+
+  .hero h1 {
+    line-height: 1.02;
+  }
+
+  .hero-visual {
+    min-height: 420px;
+  }
+
+  .visual-main {
+    inset: 20px 0 20px 0;
+    padding: 24px;
+  }
+
+  .floating-a {
+    right: 8px;
+  }
+
+  .floating-b {
+    left: 8px;
+  }
+
+  .schedule-list li {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .schedule-list li strong {
+    text-align: left;
+  }
+}
